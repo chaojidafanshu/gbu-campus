@@ -40,6 +40,14 @@ The launcher starts/checks the server on that port and opens http://127.0.0.1:52
 
 The original development checkout uses a junction to local Three.js/Vite dependencies; do not delete that node_modules junction recursively. Fresh checkouts create their own dependencies with `npm ci`.
 
+## Optional verification
+
+`npm run verify` runs an end-to-end Playwright check against a server that is already running; it defaults to `http://127.0.0.1:5190` and accepts another base URL as its first argument (`npm run verify -- http://127.0.0.1:5200`).
+
+It is **not** part of the normal setup. `playwright` is not listed in `package.json`, so `npm ci` does not install it, and on a fresh checkout the script stops with `Error: Cannot find module 'playwright'`. To run it you must install Playwright yourself and have a local Chrome build available, because the script launches Chrome through `chromium.launch({ channel: 'chrome' })`. It also writes capture files under `artifacts/`, which is not committed.
+
+None of this is needed to run or play the campus. `npm ci`, `npm run build` and `npm start` are the complete setup, and the campus builds and runs without network access.
+
 The Git repository includes `tour/`, `night/`, `shared/`, source assets, build/server tools and written evidence. Generated `dist/` and `release/`, dependencies, local `Old/` snapshots, screenshots, recordings and raw QA results are excluded. Evidence documents describe historical runs; their local capture paths are not included in this source repository.
 
 ## GitHub Pages hosting
